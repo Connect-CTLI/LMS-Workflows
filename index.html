@@ -41,8 +41,11 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 /* Request form, Request Tracker and Master Dashboard, top right */
 .head{display:flex;flex-direction:column;gap:18px}
 .head .txt{min-width:0}
-/* Three buttons of the same size, in one row under the title */
-.top-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+/* Title on the left, the Master Dashboard opposite it */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hrow .txt{flex:1 1 420px;min-width:0}
+/* Request form and Request Tracker: two buttons of the same size under the title */
+.top-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tbtn{display:flex;align-items:center;gap:12px;min-height:66px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25;padding:12px 14px;border-radius:10px;
   border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background .15s,border-color .15s}
 .tbtn > span{min-width:0}
@@ -57,6 +60,13 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 /* The Request Tracker sits with the request form: same navy family, outlined */
 .tbtn.pair{border-color:color-mix(in srgb,#001489 45%,var(--line));background:color-mix(in srgb,#001489 5%,var(--panel))}
 .tbtn.pair:hover{background:color-mix(in srgb,#001489 11%,var(--panel));border-color:#001489}
+/* Master Dashboard: WCED gold accent so it stands out; EXCO only */
+.tbtn.exco{flex:0 0 auto;min-width:300px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--gold) 75%,var(--line));border-left:5px solid var(--gold);
+  background:color-mix(in srgb,var(--gold) 12%,var(--panel));box-shadow:0 6px 18px -12px rgba(0,11,77,.45)}
+.tbtn.exco:hover{background:color-mix(in srgb,var(--gold) 22%,var(--panel));border-color:var(--gold)}
+.tbtn.exco .ic{background:var(--gold);color:#000b4d}
+.tbtn.exco small{display:flex;align-items:center;gap:5px;color:var(--soft);font-weight:600}
+.tbtn.exco .lock{width:12px;height:12px;flex:none}
 .tbtn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .tbtn.off{opacity:.45;pointer-events:none}
 
@@ -139,6 +149,7 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
   .top .tag{display:none}
   .logo{width:140px}
   .top-links{grid-template-columns:1fr}
+  .tbtn.exco{flex:1 1 100%;min-width:0}
   .tbtn{min-height:58px}
   .flow{grid-template-columns:1fr}
   .flow .arr{transform:rotate(90deg);height:14px}
@@ -157,14 +168,16 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 
 <main class="wrap">
   <div class="head">
-    <div class="txt">
-      <h1>CTLI LMS Operations Workflow</h1>
-      <p class="lead">Request a PLO shell and follow it on the Request Tracker. Then open your unit for its cohort sheet, reports, dashboard and quality check.</p>
+    <div class="hrow">
+      <div class="txt">
+        <h1>CTLI LMS Operations Workflow</h1>
+        <p class="lead">Request a PLO shell and follow it on the Request Tracker. Then open your unit for its cohort sheet, reports, dashboard and quality check.</p>
+      </div>
+      <a class="tbtn exco" data-link="master" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13V9M8 13V3M13 13V6"/></svg></span><span>CTLI Master Dashboard<small><svg class="lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Access restricted to EXCO</small></span></a>
     </div>
     <div class="top-links">
       <a class="tbtn primary" data-link="request" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span><span>Request a PLO shell<small>Shell Activation Request form</small></span></a>
       <a class="tbtn pair" data-link="tracker" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span><span>Request Tracker<small>Where your PLO request is</small></span></a>
-      <a class="tbtn" data-link="master" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13V9M8 13V3M13 13V6"/></svg></span><span>CTLI Master Dashboard<small>All units together</small></span></a>
     </div>
   </div>
 
