@@ -39,30 +39,29 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 .lead{margin:6px 0 0;color:var(--soft);max-width:62ch}
 
 /* Request form, Request Tracker and Master Dashboard, top right */
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.head .txt{flex:1 1 380px;min-width:0}
-.top-links{display:flex;gap:10px;flex-wrap:wrap}
-.tbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:14px;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background .15s,border-color .15s}
-.tbtn small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
-.tbtn svg{width:16px;height:16px;flex:none}
+.head{display:flex;flex-direction:column;gap:18px}
+.head .txt{min-width:0}
+/* Three buttons of the same size, in one row under the title */
+.top-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tbtn{display:flex;align-items:center;gap:12px;min-height:66px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25;padding:12px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background .15s,border-color .15s}
+.tbtn > span{min-width:0}
+.tbtn small{display:block;margin-top:2px;font-weight:400;font-size:12px;color:var(--soft)}
+.tbtn .ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:color-mix(in srgb,#001489 10%,var(--panel));color:var(--navy)}
+.tbtn .ic svg{width:16px;height:16px}
 .tbtn:hover{background:var(--hover);border-color:var(--faint)}
 .tbtn.primary{background:#001489;border-color:#001489;color:#fff}
-.tbtn.primary small{color:rgba(255,255,255,.78)}
+.tbtn.primary small{color:rgba(255,255,255,.8)}
+.tbtn.primary .ic{background:rgba(255,255,255,.16);color:#fff}
 .tbtn.primary:hover{background:#0a1f6e}
 /* The Request Tracker sits with the request form: same navy family, outlined */
-.tbtn.pair{border-color:color-mix(in srgb,#001489 45%,var(--line));background:color-mix(in srgb,#001489 6%,var(--panel))}
-.tbtn.pair:hover{background:color-mix(in srgb,#001489 12%,var(--panel));border-color:#001489}
+.tbtn.pair{border-color:color-mix(in srgb,#001489 45%,var(--line));background:color-mix(in srgb,#001489 5%,var(--panel))}
+.tbtn.pair:hover{background:color-mix(in srgb,#001489 11%,var(--panel));border-color:#001489}
 .tbtn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .tbtn.off{opacity:.45;pointer-events:none}
-.how{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
-.how b{font-weight:600}
-.how .pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:999px;background:color-mix(in srgb,var(--pc) 14%,var(--panel))}
-.how .pill i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pc);color:#0b1530;font-style:normal;font-weight:600;font-size:12px}
-.how .arr{color:var(--faint)}
-.how .plus{margin-left:auto;color:var(--soft)}
 
 /* The main unit shells (one per entry in GROUPS). All five sit in one even row; clicking one opens its units underneath. */
-.shells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;align-items:stretch}
+.shells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px;align-items:stretch}
 .shell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:13px 14px 12px;border-radius:11px;height:100%;
   background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--g1);color:var(--ink);font-family:var(--font);
   transition:background .15s,border-color .15s,box-shadow .15s}
@@ -139,12 +138,11 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
   h1{font-size:22px}
   .top .tag{display:none}
   .logo{width:140px}
-  .top-links{width:100%}
-  .tbtn{flex:1 1 100%}
+  .top-links{grid-template-columns:1fr}
+  .tbtn{min-height:58px}
   .flow{grid-template-columns:1fr}
   .flow .arr{transform:rotate(90deg);height:14px}
-  .how .plus{margin-left:0;width:100%}
-}
+  }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.drawer{animation:none}}
 </style>
 </head>
@@ -161,20 +159,13 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
   <div class="head">
     <div class="txt">
       <h1>CTLI LMS Operations Workflow</h1>
-      <p class="lead">Request a PLO shell and follow it on the Request Tracker. Then choose your unit: everything you need is in three steps, in this order.</p>
+      <p class="lead">Request a PLO shell and follow it on the Request Tracker. Then open your unit for its cohort sheet, reports, dashboard and quality check.</p>
     </div>
     <div class="top-links">
-      <a class="tbtn primary" data-link="request" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg><span>Request a PLO shell<small>Shell Activation Request form</small></span></a>
-      <a class="tbtn pair" data-link="tracker" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg><span>Request Tracker<small>Where your PLO request is</small></span></a>
-      <a class="tbtn" data-link="master" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg><span>CTLI Master Dashboard<small>All units together</small></span></a>
+      <a class="tbtn primary" data-link="request" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span><span>Request a PLO shell<small>Shell Activation Request form</small></span></a>
+      <a class="tbtn pair" data-link="tracker" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span><span>Request Tracker<small>Where your PLO request is</small></span></a>
+      <a class="tbtn" data-link="master" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13V9M8 13V3M13 13V6"/></svg></span><span>CTLI Master Dashboard<small>All units together</small></span></a>
     </div>
-  </div>
-
-  <div class="how" aria-label="How it works">
-    <span class="pill" style="--pc:var(--gold)"><i>1</i><b>Cohort sheet</b></span><span class="arr">&rarr;</span>
-    <span class="pill" style="--pc:var(--teal)"><i>2</i><b>Reports</b></span><span class="arr">&rarr;</span>
-    <span class="pill" style="--pc:var(--olive)"><i>3</i><b>Dashboard</b></span>
-    <span class="plus">Complete the Quality Check in your unit before your PLO opens.</span>
   </div>
 
   <p id="linkstatus" class="status" role="status"></p>
