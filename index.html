@@ -128,6 +128,14 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 :root[data-theme="dark"] .qc{color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qc{color:var(--ink)}}
 
+/* Guides: a quiet line of document links under the request buttons */
+.docs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:-6px;font-size:12.5px;color:var(--faint)}
+.docs a{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.docs a:hover{color:var(--navy);border-bottom-color:currentColor}
+.docs a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:2px}
+.docs svg{width:13px;height:13px;flex:none}
+.docs em{font-style:normal;font-size:11px;color:var(--faint)}
+
 .status{display:none;margin:16px 0 0;padding:10px 14px;border-radius:8px;background:#FDECEA;color:#8a1c14;font-size:13px}
 .status.bad{display:block}
 .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -147,6 +155,7 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 @media (max-width:640px){
   h1{font-size:22px}
   .top .tag{display:none}
+  .docs > span{display:none}
   .logo{width:140px}
   .top-links{grid-template-columns:1fr}
   .tbtn.exco{flex:1 1 100%;min-width:0}
@@ -179,6 +188,11 @@ h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink
       <a class="tbtn primary" data-link="request" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span><span>Request a PLO shell<small>Shell Activation Request form</small></span></a>
       <a class="tbtn pair" data-link="tracker" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span><span>Request Tracker<small>Where your PLO request is</small></span></a>
     </div>
+    <nav class="docs" aria-label="Guides">
+      <span>Guides</span>
+      <a href="SOP_LMS_Operations_Workflow_2027.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.8h5.2L12 4.6v9.6H4z"/><path d="M6 7.5h4M6 10h4"/></svg>Standard Operating Procedure <em>PDF</em></a>
+      <a href="HowTo_Programme_Coordinators_2027.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.8h5.2L12 4.6v9.6H4z"/><path d="M6 7.5h4M6 10h4"/></svg>How-To: Programme Coordinators <em>PDF</em></a>
+    </nav>
   </div>
 
   <p id="linkstatus" class="status" role="status"></p>
