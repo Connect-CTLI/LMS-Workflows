@@ -60,17 +60,17 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 .tbtn.primary .ic{background:rgba(255,255,255,.16);color:#fff}
 .tbtn.primary:hover{background:#0a1f6e}
 /* The Request Tracker sits with the request form: same navy family, outlined */
-.tbtn.pair{border-color:color-mix(in srgb,#001489 45%,var(--line));background:color-mix(in srgb,#001489 5%,var(--panel))}
-.tbtn.pair:hover{background:color-mix(in srgb,#001489 11%,var(--panel));border-color:#001489}
+.tbtn.pair{border-color:color-mix(in srgb,#001489 60%,var(--line));background:color-mix(in srgb,#001489 10%,var(--panel))}
+.tbtn.pair:hover{background:color-mix(in srgb,#001489 18%,var(--panel));border-color:#001489}
 /* Guides: WCED teal, opens a small menu with the two PDFs */
-.tbtn.guide{border-color:color-mix(in srgb,var(--teal) 50%,var(--line));background:color-mix(in srgb,var(--teal) 7%,var(--panel))}
-.tbtn.guide:hover{background:color-mix(in srgb,var(--teal) 14%,var(--panel));border-color:var(--teal)}
-.tbtn.guide .ic{background:color-mix(in srgb,var(--teal) 18%,var(--panel));color:#007577}
+.tbtn.guide{border-color:color-mix(in srgb,var(--teal) 70%,var(--line));background:color-mix(in srgb,var(--teal) 15%,var(--panel))}
+.tbtn.guide:hover{background:color-mix(in srgb,var(--teal) 24%,var(--panel));border-color:var(--teal)}
+.tbtn.guide .ic{background:var(--teal);color:#fff}
 .tbtn .gchev{flex:none;margin-left:auto;width:14px;height:14px;color:var(--faint);transition:transform .2s}
 .gmenu{position:relative;min-width:0}
 .gmenu > summary{list-style:none}
 .gmenu > summary::-webkit-details-marker{display:none}
-.gmenu[open] > summary{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--panel))}
+.gmenu[open] > summary{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 24%,var(--panel))}
 .gmenu[open] .gchev{transform:rotate(180deg);color:var(--ink)}
 .gpanel{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:10px;
   background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 30px -14px rgba(0,11,77,.45);animation:din .15s ease-out}
@@ -81,8 +81,8 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 .gpanel small{display:block;font-weight:400;font-size:11.5px;color:var(--soft)}
 /* Master Dashboard: WCED gold accent so it stands out; EXCO only */
 .tbtn.exco{flex:0 0 auto;min-width:280px;height:auto;padding:11px 16px;border:1px solid color-mix(in srgb,var(--gold) 75%,var(--line));border-left:5px solid var(--gold);
-  background:color-mix(in srgb,var(--gold) 12%,var(--panel));box-shadow:0 6px 18px -12px rgba(0,11,77,.45)}
-.tbtn.exco:hover{background:color-mix(in srgb,var(--gold) 22%,var(--panel));border-color:var(--gold)}
+  background:color-mix(in srgb,var(--gold) 22%,var(--panel));box-shadow:0 6px 18px -12px rgba(0,11,77,.45)}
+.tbtn.exco:hover{background:color-mix(in srgb,var(--gold) 34%,var(--panel));border-color:var(--gold)}
 .tbtn.exco .ic{background:var(--gold);color:#000b4d}
 .tbtn.exco small{display:flex;align-items:center;gap:5px;color:var(--soft);font-weight:600}
 .tbtn.exco .lock{width:12px;height:12px;flex:none}
@@ -92,56 +92,51 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 /* The main unit shells (one per entry in GROUPS). All five sit in one even row; clicking one opens its units underneath. */
 .shells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px;align-items:stretch}
 .shell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:10px 12px 9px;border-radius:10px;height:100%;
-  background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--g1);color:var(--ink);font-family:var(--font);
+  background:color-mix(in srgb,var(--g1) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--g1) 35%,var(--line));border-top:5px solid var(--g1);color:var(--ink);font-family:var(--font);
   transition:background .15s,border-color .15s,box-shadow .15s}
-.shell:hover{background:color-mix(in srgb,var(--g1) 7%,var(--panel));border-color:color-mix(in srgb,var(--g1) 40%,var(--line));border-top-color:var(--g1)}
+.shell:hover{background:color-mix(in srgb,var(--g1) 18%,var(--panel));border-color:color-mix(in srgb,var(--g1) 60%,var(--line));border-top-color:var(--g1)}
 .shell:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.shell[aria-expanded="true"]{background:color-mix(in srgb,var(--g1) 11%,var(--panel));border-color:color-mix(in srgb,var(--g1) 50%,var(--line));border-top-color:var(--g1);box-shadow:0 8px 20px -14px var(--g1)}
+.shell[aria-expanded="true"]{background:color-mix(in srgb,var(--g1) 24%,var(--panel));border-color:var(--g1);border-top-color:var(--g1);box-shadow:0 0 0 1px var(--g1),0 10px 22px -12px var(--g1)}
 .stop{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sk{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .chev{width:14px;height:14px;color:var(--faint);transition:transform .2s}
 .shell[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--ink)}
 .sname{font-size:12.5px;font-weight:600;line-height:1.3}
-.ssubs{font-size:11px;color:var(--faint);line-height:1.35}
+.ssubs{font-size:11px;color:var(--soft);line-height:1.35}
 /* Dots sit on the bottom edge so they line up across all five tiles */
 .sdots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto;padding-top:5px}
-.sdots i{width:8px;height:8px;border-radius:2px}
-.drawer{margin-top:12px;border:1px solid color-mix(in srgb,var(--g1) 35%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--g1) 5%,var(--panel));padding:16px;display:flex;flex-direction:column;gap:14px;animation:din .18s ease-out}
-.drawer[hidden]{display:none}
-.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dhead b{display:block;font-size:16px;font-weight:600}
-.dhead small{display:block;font-size:12.5px;color:var(--soft)}
-.close{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.close:hover{background:var(--hover);border-color:var(--faint)}
+.sdots i{width:10px;height:10px;border-radius:3px}
+/* The sub-units of the chosen unit: a row of separate tiles under the unit tiles (no expanding panel) */
+.subs{margin-top:16px;animation:din .18s ease-out}
+.subs[hidden]{display:none}
+.subhead{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13px;color:var(--soft)}
+.subhead b{font-size:14px;font-weight:600;color:var(--ink)}
+.subhead::before{content:"";align-self:center;width:4px;height:16px;border-radius:2px;background:var(--g1)}
 .hint{margin:12px 0 0;color:var(--faint);font-size:13px;text-align:center}
 .hint[hidden]{display:none}
 @keyframes din{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-/* Unit groups and cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:14px}
-.unit{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--u1);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
-.uh{display:flex;align-items:flex-start;gap:12px}
-.uh .sw{flex:none;margin-top:4px;width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,var(--u1) 60%,var(--u2) 60%)}
-.uh b{display:block;font-size:16px;font-weight:600;line-height:1.3}
-.uh small{display:block;font-size:12.5px;color:var(--faint)}
+/* Sub-unit tiles: three across on a laptop, each with its own links */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.unit{background:linear-gradient(180deg,color-mix(in srgb,var(--u1) 14%,var(--panel)) 0 46px,var(--panel) 46px);border:1px solid color-mix(in srgb,var(--u1) 40%,var(--line));border-top:5px solid var(--u1);border-radius:10px;padding:11px 12px 12px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.uh{display:flex;align-items:flex-start;gap:9px}
+.uh .sw{flex:none;margin-top:2px;width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,var(--u1) 60%,var(--u2) 60%)}
+.uh b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.uh small{display:block;font-size:11.5px;color:var(--soft)}
 
-/* Cohort sheet > Reports > Dashboard */
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:6px}
-.flow .arr{display:grid;place-items:center;color:var(--faint)}
-.flow .arr svg{width:16px;height:16px}
-.step{display:flex;align-items:center;gap:10px;height:100%;text-decoration:none;color:var(--ink);padding:11px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--sc) 45%,var(--line));background:color-mix(in srgb,var(--sc) 12%,var(--panel));transition:background .15s,border-color .15s}
-.step:hover{background:color-mix(in srgb,var(--sc) 24%,var(--panel));border-color:var(--sc)}
+/* Cohort sheet, Reports, Dashboard: three small numbered buttons */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sc) 70%,var(--line));background:color-mix(in srgb,var(--sc) 24%,var(--panel));transition:background .15s,border-color .15s}
+.step:hover{background:color-mix(in srgb,var(--sc) 40%,var(--panel));border-color:var(--sc)}
 .step:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.step i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sc);color:#0b1530;font-style:normal;font-weight:600;font-size:13px}
-.step b{display:block;font-size:14px;font-weight:600;line-height:1.2}
-.step small{display:block;font-size:11.5px;color:var(--soft);line-height:1.3}
+.step i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sc);color:#0b1530;font-style:normal;font-weight:600;font-size:11px}
+.step b{display:block;font-size:12px;font-weight:600;line-height:1.2}
 .step.off,.qc.off{opacity:.45;cursor:not-allowed;pointer-events:none}
-.step.off small::after{content:" (link not added yet)"}
 
-.tracks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.qc{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:#000b4d;padding:7px 12px;border-radius:8px;
-  border:1px solid color-mix(in srgb,var(--gold) 70%,var(--line));background:color-mix(in srgb,var(--gold) 22%,var(--panel));transition:background .15s,border-color .15s}
-.qc:hover{background:color-mix(in srgb,var(--gold) 40%,var(--panel));border-color:var(--gold)}
+.tracks{display:flex}
+.qc{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:600;color:#000b4d;padding:6px 10px;border-radius:8px;
+  border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 38%,var(--panel));transition:background .15s,border-color .15s}
+.qc:hover{background:color-mix(in srgb,var(--gold) 60%,var(--panel));border-color:var(--gold)}
 .qc:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .qc svg{width:14px;height:14px}
 :root[data-theme="dark"] .qc{color:var(--ink)}
@@ -171,10 +166,8 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
   .top-links{grid-template-columns:1fr}
   .tbtn.exco{flex:1 1 100%;min-width:0}
   .tbtn{min-height:48px}
-  .flow{grid-template-columns:1fr}
-  .flow .arr{transform:rotate(90deg);height:14px}
   }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.drawer,.gpanel{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.subs,.gpanel{animation:none}}
 </style>
 </head>
 <body>
@@ -210,7 +203,7 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 
   <p id="linkstatus" class="status" role="status"></p>
   <section class="shells" id="shells" aria-label="Units"></section>
-  <section class="drawer" id="drawer" aria-live="polite" hidden></section>
+  <section class="subs" id="drawer" aria-live="polite" hidden></section>
   <p class="hint" id="hint">Click your unit to open it.</p>
 
   <footer class="foot">
@@ -234,10 +227,9 @@ const STEPS = [
   {k:"reports",   n:2, label:"Reports",      note:"Completion reports",     c:"var(--teal)"},
   {k:"dashboard", n:3, label:"Dashboard",    note:"Your unit's numbers",    c:"var(--olive)"}
 ];
-const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 8.2l2 2 4-4.4"/></svg>';
 
-/* One unit: Cohort sheet > Reports > Dashboard, with the Quality Check underneath.
+/* One sub-unit tile: Cohort sheet, Reports, Dashboard, with the Quality Check underneath.
    The Request Tracker is at the top of the page, next to the request form. */
 function unitCard(u){
   const L = LINKS.units[u.k] || {};
@@ -245,7 +237,7 @@ function unitCard(u){
   card.className = "unit";
   card.style.setProperty("--u1", u.c[0]); card.style.setProperty("--u2", u.c[1]);
   card.innerHTML = `<div class="uh"><span class="sw"></span><div><b>${esc(u.name)}</b><small>${esc(u.k)}${u.name!==u.sub?" &middot; "+esc(u.sub):""}</small></div></div>
-    <ol class="flow">${STEPS.map((s,i)=>`${i?`<li class="arr" aria-hidden="true">${ARROW}</li>`:""}<li><a class="step" data-kind="${s.k}" style="--sc:${s.c}" target="_blank" rel="noopener"><i>${s.n}</i><span><b>${s.label}</b><small>${s.note}</small></span></a></li>`).join("")}</ol>
+    <ol class="flow">${STEPS.map(s=>`<li><a class="step" data-kind="${s.k}" style="--sc:${s.c}" target="_blank" rel="noopener" title="${s.note}"><i>${s.n}</i><b>${s.label}</b></a></li>`).join("")}</ol>
     <div class="tracks"><a class="qc" target="_blank" rel="noopener">${CHECK}Complete Quality Check</a></div>`;
   card.querySelectorAll(".step").forEach(a=>{
     setLink(a, L[a.dataset.kind]);
@@ -283,13 +275,9 @@ function draw(){
   drawer.innerHTML = ""; drawer.hidden = !g; hint.hidden = !!g;
   if(!g) return;
   drawer.style.setProperty("--g1", g.c[0]);
-  drawer.innerHTML = `<div class="dhead"><div><b>${esc(g.name)}</b><small>${g.units.length > 1 ? "Find your unit below" : "Your cohort sheet, reports and dashboard"}</small></div>
-    <button type="button" class="close">Close</button></div><div class="grid"></div>`;
+  drawer.innerHTML = `<p class="subhead"><b>${esc(g.name)}</b>${g.units.length > 1 ? "Choose your sub-unit" : "Cohort sheet, reports and dashboard"}</p><div class="grid"></div>`;
   const grid = drawer.querySelector(".grid");
   g.units.forEach(k=>{ if(byK[k]) grid.appendChild(unitCard(byK[k])); });
-  drawer.querySelector(".close").addEventListener("click", ()=>{
-    const t = shells.querySelector(`[data-g="${OPEN}"]`); OPEN = null; draw(); t && t.focus();
-  });
 }
 onLinks(draw);
 </script>
