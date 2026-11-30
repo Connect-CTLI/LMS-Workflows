@@ -105,7 +105,7 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 .ssubs{font-size:11px;color:var(--soft);line-height:1.35}
 /* Dots sit on the bottom edge so they line up across all five tiles */
 .sdots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto;padding-top:5px}
-.sdots i{width:10px;height:10px;border-radius:3px}
+.sdots i{width:10px;height:10px;border-radius:3px;background:var(--g1)}
 /* The sub-units of the chosen unit: a row of separate tiles under the unit tiles (no expanding panel) */
 .subs{margin-top:16px;animation:din .18s ease-out}
 .subs[hidden]{display:none}
@@ -118,25 +118,25 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 
 /* Sub-unit tiles: three across on a laptop, each with its own links */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
-.unit{background:linear-gradient(180deg,color-mix(in srgb,var(--u1) 14%,var(--panel)) 0 46px,var(--panel) 46px);border:1px solid color-mix(in srgb,var(--u1) 40%,var(--line));border-top:5px solid var(--u1);border-radius:10px;padding:11px 12px 12px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.unit{background:var(--panel);border:1px solid color-mix(in srgb,var(--u1) 25%,var(--line));border-top:3px solid color-mix(in srgb,var(--u1) 70%,var(--panel));border-radius:10px;padding:11px 12px 12px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
 .uh{display:flex;align-items:flex-start;gap:9px}
-.uh .sw{flex:none;margin-top:2px;width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,var(--u1) 60%,var(--u2) 60%)}
+.uh .sw{flex:none;margin-top:2px;width:14px;height:14px;border-radius:3px;background:var(--u1)}
 .uh b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
 .uh small{display:block;font-size:11.5px;color:var(--soft)}
 
 /* Cohort sheet, Reports, Dashboard: three small numbered buttons */
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sc) 70%,var(--line));background:color-mix(in srgb,var(--sc) 24%,var(--panel));transition:background .15s,border-color .15s}
-.step:hover{background:color-mix(in srgb,var(--sc) 40%,var(--panel));border-color:var(--sc)}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--u1) 30%,var(--line));background:color-mix(in srgb,var(--u1) 6%,var(--panel));transition:background .15s,border-color .15s}
+.step:hover{background:color-mix(in srgb,var(--u1) 14%,var(--panel));border-color:color-mix(in srgb,var(--u1) 60%,var(--line))}
 .step:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.step i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sc);color:#0b1530;font-style:normal;font-weight:600;font-size:11px}
+.step i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--u1) 22%,var(--panel));color:var(--ink);font-style:normal;font-weight:600;font-size:11px}
 .step b{display:block;font-size:12px;font-weight:600;line-height:1.2}
 .step.off,.qc.off{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 .tracks{display:flex}
-.qc{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:600;color:#000b4d;padding:6px 10px;border-radius:8px;
-  border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 38%,var(--panel));transition:background .15s,border-color .15s}
-.qc:hover{background:color-mix(in srgb,var(--gold) 60%,var(--panel));border-color:var(--gold)}
+.qc{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:600;color:var(--ink);padding:6px 10px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--u1) 30%,var(--line));background:color-mix(in srgb,var(--u1) 11%,var(--panel));transition:background .15s,border-color .15s}
+.qc:hover{background:color-mix(in srgb,var(--u1) 20%,var(--panel));border-color:color-mix(in srgb,var(--u1) 60%,var(--line))}
 .qc:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .qc svg{width:14px;height:14px}
 :root[data-theme="dark"] .qc{color:var(--ink)}
@@ -223,21 +223,21 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 })();
 
 const STEPS = [
-  {k:"cohort",    n:1, label:"Cohort sheet", note:"Add your participants",  c:"var(--gold)"},
-  {k:"reports",   n:2, label:"Reports",      note:"Completion reports",     c:"var(--teal)"},
-  {k:"dashboard", n:3, label:"Dashboard",    note:"Your unit's numbers",    c:"var(--olive)"}
+  {k:"cohort",    n:1, label:"Cohort sheet", note:"Add your participants"},
+  {k:"reports",   n:2, label:"Reports",      note:"Completion reports"},
+  {k:"dashboard", n:3, label:"Dashboard",    note:"Your unit's numbers"}
 ];
 const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 8.2l2 2 4-4.4"/></svg>';
 
-/* One sub-unit tile: Cohort sheet, Reports, Dashboard, with the Quality Check underneath.
+/* One sub-unit tile, in its unit's colour: Cohort sheet, Reports, Dashboard, with the Quality Check underneath.
    The Request Tracker is at the top of the page, next to the request form. */
-function unitCard(u){
+function unitCard(u, g){
   const L = LINKS.units[u.k] || {};
   const card = document.createElement("article");
   card.className = "unit";
-  card.style.setProperty("--u1", u.c[0]); card.style.setProperty("--u2", u.c[1]);
+  card.style.setProperty("--u1", g.c[0]);   /* one colour per unit */
   card.innerHTML = `<div class="uh"><span class="sw"></span><div><b>${esc(u.name)}</b><small>${esc(u.k)}${u.name!==u.sub?" &middot; "+esc(u.sub):""}</small></div></div>
-    <ol class="flow">${STEPS.map(s=>`<li><a class="step" data-kind="${s.k}" style="--sc:${s.c}" target="_blank" rel="noopener" title="${s.note}"><i>${s.n}</i><b>${s.label}</b></a></li>`).join("")}</ol>
+    <ol class="flow">${STEPS.map(s=>`<li><a class="step" data-kind="${s.k}" target="_blank" rel="noopener" title="${s.note}"><i>${s.n}</i><b>${s.label}</b></a></li>`).join("")}</ol>
     <div class="tracks"><a class="qc" target="_blank" rel="noopener">${CHECK}Complete Quality Check</a></div>`;
   card.querySelectorAll(".step").forEach(a=>{
     setLink(a, L[a.dataset.kind]);
@@ -265,7 +265,7 @@ function draw(){
       const line = subs.length > 1 ? subs.map(shortName).join(" · ") : "Cohort sheet, reports, dashboard";
       b.innerHTML = `<span class="stop"><span class="sk">${esc(g.k)}</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
         <span class="sname">${esc(g.name)}</span><span class="ssubs">${esc(line)}</span>
-        <span class="sdots" aria-hidden="true">${subs.map(u=>`<i style="background:linear-gradient(135deg,${u.c[0]} 60%,${u.c[1]} 60%)"></i>`).join("")}</span>`;
+        <span class="sdots" aria-hidden="true">${subs.map(()=>"<i></i>").join("")}</span>`;
       b.addEventListener("click", ()=>{ OPEN = OPEN === g.k ? null : g.k; draw(); });
       shells.appendChild(b);
     });
@@ -277,7 +277,7 @@ function draw(){
   drawer.style.setProperty("--g1", g.c[0]);
   drawer.innerHTML = `<p class="subhead"><b>${esc(g.name)}</b>${g.units.length > 1 ? "Choose your sub-unit" : "Cohort sheet, reports and dashboard"}</p><div class="grid"></div>`;
   const grid = drawer.querySelector(".grid");
-  g.units.forEach(k=>{ if(byK[k]) grid.appendChild(unitCard(byK[k])); });
+  g.units.forEach(k=>{ if(byK[k]) grid.appendChild(unitCard(byK[k], g)); });
 }
 onLinks(draw);
 </script>
