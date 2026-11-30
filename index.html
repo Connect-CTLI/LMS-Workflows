@@ -126,17 +126,18 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 
 /* Cohort sheet, Reports, Dashboard: three small numbered buttons */
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--u1) 30%,var(--line));background:color-mix(in srgb,var(--u1) 6%,var(--panel));transition:background .15s,border-color .15s}
-.step:hover{background:color-mix(in srgb,var(--u1) 14%,var(--panel));border-color:color-mix(in srgb,var(--u1) 60%,var(--line))}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--sc) 60%,var(--line));background:color-mix(in srgb,var(--sc) 18%,var(--panel));transition:background .15s,border-color .15s}
+.step:hover{background:color-mix(in srgb,var(--sc) 32%,var(--panel));border-color:var(--sc)}
 .step:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.step i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--u1) 22%,var(--panel));color:var(--ink);font-style:normal;font-weight:600;font-size:11px}
+.step i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sc);color:#0b1530;font-style:normal;font-weight:600;font-size:11px}
 .step b{display:block;font-size:12px;font-weight:600;line-height:1.2}
 .step.off,.qc.off{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 .tracks{display:flex}
 .qc{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:600;color:var(--ink);padding:6px 10px;border-radius:8px;
-  border:1px solid color-mix(in srgb,var(--u1) 30%,var(--line));background:color-mix(in srgb,var(--u1) 11%,var(--panel));transition:background .15s,border-color .15s}
-.qc:hover{background:color-mix(in srgb,var(--u1) 20%,var(--panel));border-color:color-mix(in srgb,var(--u1) 60%,var(--line))}
+  border:1px solid color-mix(in srgb,var(--navy) 55%,var(--line));background:color-mix(in srgb,var(--navy) 12%,var(--panel));transition:background .15s,border-color .15s}
+.qc:hover{background:color-mix(in srgb,var(--navy) 22%,var(--panel));border-color:var(--navy)}
+.qc svg{color:var(--navy)}
 .qc:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .qc svg{width:14px;height:14px}
 :root[data-theme="dark"] .qc{color:var(--ink)}
@@ -223,9 +224,10 @@ h1{margin:0;font-size:25px;font-weight:600;letter-spacing:-.01em;color:var(--ink
 })();
 
 const STEPS = [
-  {k:"cohort",    n:1, label:"Cohort sheet", note:"Add your participants"},
-  {k:"reports",   n:2, label:"Reports",      note:"Completion reports"},
-  {k:"dashboard", n:3, label:"Dashboard",    note:"Your unit's numbers"}
+  /* Same colour for each kind of link on every tile: cohort sheets gold, reports teal, dashboards olive (Quality Check is navy) */
+  {k:"cohort",    n:1, label:"Cohort sheet", note:"Add your participants",  c:"var(--gold)"},
+  {k:"reports",   n:2, label:"Reports",      note:"Completion reports",     c:"var(--teal)"},
+  {k:"dashboard", n:3, label:"Dashboard",    note:"Your unit's numbers",    c:"var(--olive)"}
 ];
 const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 8.2l2 2 4-4.4"/></svg>';
 
@@ -237,7 +239,7 @@ function unitCard(u, g){
   card.className = "unit";
   card.style.setProperty("--u1", g.c[0]);   /* one colour per unit */
   card.innerHTML = `<div class="uh"><span class="sw"></span><div><b>${esc(u.name)}</b><small>${esc(u.k)}${u.name!==u.sub?" &middot; "+esc(u.sub):""}</small></div></div>
-    <ol class="flow">${STEPS.map(s=>`<li><a class="step" data-kind="${s.k}" target="_blank" rel="noopener" title="${s.note}"><i>${s.n}</i><b>${s.label}</b></a></li>`).join("")}</ol>
+    <ol class="flow">${STEPS.map(s=>`<li><a class="step" data-kind="${s.k}" style="--sc:${s.c}" target="_blank" rel="noopener" title="${s.note}"><i>${s.n}</i><b>${s.label}</b></a></li>`).join("")}</ol>
     <div class="tracks"><a class="qc" target="_blank" rel="noopener">${CHECK}Complete Quality Check</a></div>`;
   card.querySelectorAll(".step").forEach(a=>{
     setLink(a, L[a.dataset.kind]);
